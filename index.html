@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cryptography Playground</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Cryptography Playground</h1>
+      <p>
+        Explore three core ideas in modern cryptography: symmetric encryption,
+        asymmetric encryption, and hashing.
+      </p>
+    </header>
+
+    <main>
+      <section class="options">
+        <button class="option-button" data-mode="symmetric">
+          Symmetric Encryption
+        </button>
+        <button class="option-button" data-mode="asymmetric">
+          Asymmetric Encryption
+        </button>
+        <button class="option-button" data-mode="hashing">Hashing</button>
+      </section>
+
+      <section id="interactive-area">
+        <div id="intro-card" class="card">
+          <h2>Pick a cryptography technique</h2>
+          <p>
+            Select one of the options above to see how the technique works with
+            real input.
+          </p>
+        </div>
+
+        <div id="symmetric-card" class="card hidden">
+          <h2>Symmetric Encryption</h2>
+          <p>
+            Symmetric encryption uses the same secret key to encrypt and
+            decrypt. Here we use a simple Caesar shift cipher to demonstrate the
+            idea.
+          </p>
+          <label>
+            Message
+            <textarea
+              id="symmetric-message"
+              rows="3"
+              placeholder="Enter message"
+            ></textarea>
+          </label>
+          <label>
+            Secret key (shift)
+            <input
+              id="symmetric-key"
+              type="number"
+              min="1"
+              max="25"
+              value="3"
+            />
+          </label>
+          <div class="action-row">
+            <button id="symmetric-encrypt">Encrypt</button>
+            <button id="symmetric-decrypt">Decrypt</button>
+          </div>
+          <div class="result">
+            <h3>Result</h3>
+            <pre id="symmetric-output"></pre>
+          </div>
+        </div>
+
+        <div id="asymmetric-card" class="card hidden">
+          <h2>Asymmetric Encryption</h2>
+          <p>
+            Asymmetric encryption uses a public key to encrypt and a private key
+            to decrypt. This demo uses the Web Crypto API with RSA-OAEP to show
+            the flow.
+          </p>
+          <label>
+            Message
+            <textarea
+              id="asymmetric-message"
+              rows="3"
+              placeholder="Enter message"
+            ></textarea>
+          </label>
+          <div class="action-row">
+            <button id="asymmetric-generate">Generate Keys</button>
+            <button id="asymmetric-encrypt">Encrypt with Public Key</button>
+            <button id="asymmetric-decrypt">Decrypt with Private Key</button>
+          </div>
+          <div class="result">
+            <h3>Public Key</h3>
+            <pre id="asymmetric-public-key"></pre>
+            <h3>Encrypted Data (Base64)</h3>
+            <pre id="asymmetric-output"></pre>
+            <h3>Decrypted Message</h3>
+            <pre id="asymmetric-decrypted"></pre>
+          </div>
+          <p class="note">
+            Note: Keys are generated in your browser and never leave your
+            device. This is a simplified demonstration and not production-grade
+            security.
+          </p>
+        </div>
+
+        <div id="hashing-card" class="card hidden">
+          <h2>Hashing</h2>
+          <p>
+            Hashing converts data into a fixed-length fingerprint. Hashes are
+            one-way functions: you cannot recover the original message from the
+            hash. This demo uses SHA-256 via the Web Crypto API.
+          </p>
+          <label>
+            Message
+            <textarea
+              id="hashing-message"
+              rows="3"
+              placeholder="Enter message"
+            ></textarea>
+          </label>
+          <div class="action-row">
+            <button id="hashing-generate">Generate Hash</button>
+          </div>
+          <div class="result">
+            <h3>SHA-256 Hash</h3>
+            <pre id="hashing-output"></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>
+        Educational demo only. Cryptographic implementations here are simplified
+        and for learning purposes.
+      </small>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
